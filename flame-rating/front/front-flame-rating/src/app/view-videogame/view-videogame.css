@@ -1,0 +1,499 @@
+/* -------------------------------------------------------------------------- */
+/* 1. Estructura General de la Página                                         */
+/* -------------------------------------------------------------------------- */
+.game-detail-page {
+  width: 90%;
+  max-width: 1400px;
+  margin: 2rem auto;
+  color: #FFFFFF;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 2. Título del Juego (H1)                                                   */
+/* -------------------------------------------------------------------------- */
+.game-title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 1.5rem;
+  display: inline-block;
+  border-bottom: 4px solid #F2762E;
+  padding-bottom: 8px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 2.1. BOTONES DE ADMINISTRADOR (Editar / Eliminar - Los de arriba)          */
+/* -------------------------------------------------------------------------- */
+
+/* Contenedor de los botones (.buttons) */
+.buttons {
+  display: inline-flex; 
+  gap: 1.5rem; 
+  margin-bottom: 1.5rem; 
+  vertical-align: middle; 
+  
+  position: relative;
+  top: 10px; 
+  margin-left: 72.4rem;
+}
+
+/* Estilo base para los botones dentro de .buttons */
+.buttons button {
+  background-color: #F2762E; 
+  color: #FFFFFF; 
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.5rem 1.5rem;
+  
+  border: 2px solid #F2762E;
+  border-radius: 6px;
+  
+  cursor: pointer;
+  transition: all 0.3s ease; 
+}
+
+/* Efecto Hover: Iluminación sutil */
+.buttons button:hover {
+  background-color: rgba(211, 94, 26, 0.944);
+  box-shadow: 0 0 10px rgba(246, 125, 55, 0.523);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 3. Layout Principal (Estilo Steam)                                         */
+/* -------------------------------------------------------------------------- */
+
+.main-content-flex {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+/* La columna izquierda (Galería + Reseñas) */
+.left-column {
+  flex-basis: 55%; 
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; 
+}
+
+/* -------------------------------------------------------------------------- */
+/* 4. Cuadro de Información (Derecha)                                         */
+/* -------------------------------------------------------------------------- */
+.presentationVideogame {
+  flex-basis: 45%;
+  flex-grow: 1;
+  
+  background-color: #373535;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  
+  overflow: hidden;
+  
+  position: sticky;
+  top: 2rem; 
+}
+
+.info-scroll-area {
+  padding: 1.5rem;
+  flex-grow: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #F2762E #555;
+}
+.info-scroll-area::-webkit-scrollbar { width: 8px; }
+.info-scroll-area::-webkit-scrollbar-track { background: #555; border-radius: 4px; }
+.info-scroll-area::-webkit-scrollbar-thumb { background-color: #F2762E; border-radius: 4px; }
+
+.info-box-image {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+}
+.presentationVideogame h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  border-bottom: 1px solid #555;
+  padding-bottom: 0.5rem;
+  margin-top: 0;
+}
+.presentationVideogame h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  border-bottom: 1px solid #555;
+  padding-bottom: 0.5rem;
+  margin-top: 2rem;
+}
+.presentationVideogame p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #dcdcdc;
+}
+.game-metadata.details-grid {
+  list-style: none;
+  padding: 0;
+  font-size: 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+.game-metadata.details-grid li.grid-item { margin-bottom: 0; }
+.game-metadata.details-grid li.full-width { grid-column: 1 / -1; }
+.game-metadata li strong {
+  color: #FFFFFF;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.game-metadata li span { color: #dcdcdc; }
+.value-orange { color: #F2762E !important; font-weight: 600; }
+.platform-tags-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.platform-tags-list li {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  background-color: rgba(0, 0, 0, 0.3);
+  border: 2px solid #F2762E;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+}
+.review-action-area {
+  flex-shrink: 0;
+  padding: 1.5rem;
+  border-top: 2px solid #555;
+  background-color: rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+/* Contenedor invisible para la lluvia de partículas */
+.particle-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+
+/* -------------------------------------------------------------------------- */
+/* 6. Estilos para la Llama de Rating                                         */
+/* -------------------------------------------------------------------------- */
+.average-rating-container {
+  display: flex;
+  align-items: center; 
+  gap: 1rem; 
+  margin-bottom: 1rem; 
+}
+
+.average-rating-container strong {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-left: 0.5rem; 
+}
+
+.presentationVideogame .rating {
+  position: relative;
+  width: 80px; 
+  height: 80px;
+  background-image: url('/flame-rating-images/raiting_videogame_flame.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  flex-shrink: 0; 
+  display: flex; 
+  justify-content: center;
+  align-items: center;
+}
+
+.presentationVideogame .rating span {
+  position: static; 
+  color: #FFFFFF; 
+  font-size: 1.25rem;
+  font-weight: 900; 
+  transform: translateY(16px); 
+}
+
+/* -------------------------------------------------------------------------- */
+/* 8. Estilos para el BOTÓN "Dejar Comentario"                                */
+/* -------------------------------------------------------------------------- */
+.review-button-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.review-button-container button {
+  background-color: #F2762E;
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 1rem; 
+  padding: 0.5rem 1.5rem;
+  border: 2px solid #F2762E;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.review-button-container button:hover {
+  background-color: rgba(211, 94, 26, 0.944);
+  box-shadow: 0 0 10px rgba(246, 125, 55, 0.523);
+}
+
+.review-button-container button:active {
+  transform: scale(0.98);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 9. GALERÍA                                                                 */
+/* -------------------------------------------------------------------------- */
+
+.gallery-container {
+    display: flex;
+    flex-direction: column;
+    background-color: #222;
+    color: white;
+    font-family: Arial, sans-serif;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.main-media-display {
+    width: 100%;
+    padding-bottom: 56.25%; 
+    position: relative;
+    overflow: hidden;
+    background-color: black;
+}
+.main-media-display img,
+.main-media-display iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.thumbnail-list {
+    display: flex;
+    overflow-x: auto;
+    padding: 10px 0;
+    gap: 10px;
+    background-color: #1a1a1a;
+    border-top: 1px solid #333;
+}
+.thumbnail {
+    flex-shrink: 0;
+    width: 120px;
+    height: 80px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+.thumbnail:hover, .thumbnail.active { border-color: #007bff; }
+.thumbnail img { width: 100%; height: 100%; object-fit: cover; }
+.thumbnail .label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 2px 5px;
+    font-size: 0.7em;
+    color: white;
+}
+.video-thumbnail .label { background-color: red; }
+
+/* -------------------------------------------------------------------------- */
+/* 10. SECCIÓN DE RESEÑAS                                                     */
+/* -------------------------------------------------------------------------- */
+
+.game-review-section {
+  background-color: #222;
+  border-radius: 12px;
+  overflow: hidden; 
+  display: flex;
+  flex-direction: column;
+}
+
+.game-review-section h3 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  display: inline-block;
+  border-bottom: 4px solid #F2762E; 
+  padding-bottom: 8px;
+  margin: 1.5rem 1.5rem 1rem 1.5rem;
+  align-self: flex-start; 
+  flex-shrink: 0;
+}
+
+.no-reviews {
+  background-color: #373535;
+  padding: 2rem;
+  border-radius: 8px;
+  text-align: center;
+  font-style: italic;
+  color: #aaa;
+  margin: 1.5rem;
+}
+
+.reviews-container {
+  max-height: 700px; 
+  overflow-y: hidden;
+  padding: 0 1.5rem 1.5rem 1.5rem; 
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: #F2762E #555;
+  scrollbar-gutter: stable;
+  transition: overflow-y 0.3s ease;
+}
+
+.reviews-container:hover {
+  overflow-y: auto;
+}
+
+.reviews-container::-webkit-scrollbar {
+  width: 8px;
+}
+.reviews-container::-webkit-scrollbar-track {
+  background: #555;
+  border-radius: 4px;
+}
+.reviews-container::-webkit-scrollbar-thumb {
+  background-color: #F2762E;
+  border-radius: 4px;
+}
+
+.review-card {
+  /* --- ¡MAGIA INYECTADA! --- */
+  position: relative; /* CRUCIAL para que los botones se ubiquen bien */
+  /* ------------------------- */
+  
+  background-color: #373535;
+  border-radius: 8px;
+  padding: 1.5rem;
+  border-top: 4px solid #F2762E;
+  flex-shrink: 0; 
+}
+
+.review-card h4 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 0.5rem 0;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 10.1 BOTONES DE ICONOS (EDITAR / ELIMINAR) - ¡CORREGIDO!                   */
+/* -------------------------------------------------------------------------- */
+
+/* Contenedor de los botones en la esquina superior derecha */
+.edit-buttons-review {
+  position: absolute;
+  top: 1.2rem;   
+  right: 1.2rem; 
+  display: flex;
+  gap: 15px;     
+}
+
+/* Estilo base para quitar apariencia de botón y dejar solo imagen */
+.icon-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Tamaño de las imágenes (iconos) */
+.icon-btn img {
+  width: 24px;  
+  height: 24px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3)); 
+}
+
+/* Efecto Hover: Se elevan suavemente */
+.icon-btn:hover {
+  transform: translateY(-3px) scale(1.1); 
+}
+
+/* Hover específico para editar (brillo blanco) */
+.edit-btn:hover img {
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+}
+
+/* Hover específico para eliminar (brillo rojo sutil) */
+.delete-btn:hover img {
+  filter: drop-shadow(0 0 5px rgba(255, 70, 54, 0.6));
+}
+
+/* -------------------------------------------------------------------------- */
+/* FIN DE LOS BOTONES NUEVOS                                                  */
+/* -------------------------------------------------------------------------- */
+
+
+.review-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; 
+  font-size: 1rem;
+  font-weight: 600;
+  color: #FFFFFF; 
+  margin-bottom: 1rem;
+}
+
+.flame-display {
+  display: flex;
+  gap: 8px; 
+}
+
+.flame-display img {
+  width: 20px; 
+  height: auto;
+  filter: none;
+  opacity: 1;
+}
+
+.review-comment {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #dcdcdc;
+  font-style: italic;
+  margin: 0;
+  word-wrap: break-word;
+}
+
+/* Estilo para cuando el botón está deshabilitado */
+button:disabled, .btn-disabled {
+    background-color: #cccccc; /* Gris */
+    color: #666666;
+    cursor: not-allowed; /* Cambia el cursor al símbolo de prohibido */
+    opacity: 0.7;
+    border: 1px solid #999;
+}
+
+/* Asegura que no tenga efectos hover si está deshabilitado */
+button:disabled:hover {
+    transform: none;
+    box-shadow: none;
+    background-color: #cccccc;
+}

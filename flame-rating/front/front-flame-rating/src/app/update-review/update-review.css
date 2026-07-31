@@ -1,0 +1,257 @@
+/* 1. Fondo del Modal (Backdrop) */
+.custom-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.121);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* 2. Contenido del Modal */
+.modal-content {
+  width: 100%;
+  max-width: 500px;
+  background-color: #2C2C34;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.3s ease-out;
+  position: relative;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- ESTILOS DE TÍTULOS --- */
+.modal-header-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.rating-subtitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 0.8rem;
+  text-align: left;
+}
+
+/* --- ESTRUCTURA DEL FORMULARIO --- */
+form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+form label {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 0.5rem;
+  margin-top: 1rem;
+  text-align: left;
+}
+
+/* --- LÓGICA DE FLAMITAS (CORREGIDA CON MAYOR ESPECIFICIDAD) --- */
+
+.rating-group {
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
+.flame-interaction-wrapper {
+  position: relative; 
+  width: 100%;
+  min-height: 50px; 
+}
+
+.flame-rating-input {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+  z-index: 10; 
+}
+
+/* CORRECCIÓN: Selector más específico para asegurar el tamaño */
+.modal-content .flame-rating-input img {
+  width: 35px !important; /* ¡Forzamos el tamaño a 35px! */
+  height: auto;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+  
+  filter: grayscale(100%) brightness(0.8);
+  opacity: 0.5;
+}
+
+/* Hover sobre la flama individual */
+.modal-content .flame-rating-input img:hover {
+  transform: scale(1.2) translateY(-3px); 
+  filter: grayscale(0%); 
+  opacity: 0.8;
+}
+
+/* Estado ACTIVO */
+.modal-content .flame-rating-input img.active {
+  filter: none;
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* --- PARTÍCULAS (EFECTO LLUVIA) --- */
+.particle-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; 
+  z-index: 5;
+  overflow: visible;
+}
+
+.flame-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background-color: #F2762E;
+  border-radius: 50%;
+  box-shadow: 0 0 4px #ff9d66;
+  opacity: 1;
+  animation: particleDrop 1s ease-out forwards;
+}
+
+@keyframes particleDrop {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(60px) scale(0); 
+    opacity: 0;
+  }
+}
+
+/* --- TEXTAREA Y FOOTER --- */
+.textarea-wrapper {
+  width: 100%;
+}
+
+textarea {
+  width: 100%;
+  background-color: #1E1E22; 
+  border: 2px solid #4A4A4A;
+  border-radius: 8px;
+  padding: 1rem;
+  font-size: 1rem;
+  color: #FFFFFF;
+  box-sizing: border-box; 
+  resize: none; 
+  min-height: 150px;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.2s ease;
+  display: block; 
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #F2762E;
+  box-shadow: 0 0 0 3px rgba(242, 118, 46, 0.3);
+}
+
+.footer-info {
+  display: flex;
+  justify-content: space-between; 
+  align-items: flex-start; 
+  margin-top: 8px;
+  width: 100%;
+  min-height: 1.2rem; 
+}
+
+.error-message {
+  color: #fb4636;
+  font-size: 1rem; 
+  font-weight: 500;
+  flex: 1; 
+  margin-right: 10px;
+}
+
+.char-counter {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.3s ease;
+  margin-left: auto; 
+  white-space: nowrap; 
+}
+
+.char-counter.limit-reached {
+  color: #F2762E;
+}
+
+textarea::placeholder {
+  color: #FFFFFF;
+  font-weight: 200;
+  opacity: 0.6;
+}
+
+/* 6. Contenedor de Botones */
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.modal-actions button {
+  color: #FFFFFF;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-grow: 1;
+}
+
+.btn-cancel {
+  background-color: #fb4636;
+  border: 2px solid #fb4636;
+}
+.btn-cancel:hover {
+  background-color: #DA3426;
+  box-shadow: 0 0 10px rgba(240, 121, 112, 0.523);
+}
+
+.btn-submit {
+  background-color: #F2762E;
+  border: 2px solid #F2762E;
+}
+.btn-submit:hover {
+  background-color: rgba(211, 94, 26, 0.944);
+  box-shadow: 0 0 10px rgba(246, 125, 55, 0.523);
+}
+
+.modal-actions button:disabled {
+  background-color: #444;
+  color: #888;
+  border: 2px solid #444;
+  box-shadow: none;
+  border-radius: 8px;
+  cursor: not-allowed;
+  opacity: 0.7;
+  pointer-events: auto;
+}
